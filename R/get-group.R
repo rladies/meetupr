@@ -51,7 +51,6 @@ get_group_events <- function(
     max_results = max_results,
     handle_multiples = handle_multiples,
     extra_graphql = extra_graphql,
-    process_data = process_group_event_data,
     asis = asis
   )
 }
