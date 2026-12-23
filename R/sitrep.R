@@ -42,24 +42,16 @@ display_auth_status <- function(auth_status) {
   # Show details for each method
   if (auth_status$jwt$available) {
     cli::cli_alert_success("JWT token: Available and valid")
-    if (!is.na(auth_status$jwt$issuer)) {
-      cli::cli_alert_success(
-        "JWT issuer: {.strong {auth_status$jwt$issuer}}"
-      )
-    } else {
-      cli::cli_alert_danger(
-        "JWT issuer: {.strong (unknown)}"
-      )
-    }
-
-    if (!is.na(auth_status$jwt$client_key)) {
-      cli::cli_alert_success(
-        "Client key: {.strong {substr(auth_status$jwt$client_key, 1, 6)}}..."
-      )
-    } else {
-      cli::cli_alert_danger(
-        "Client key: {.strong (unknown)}"
-      )
+    jwt_fields <- list(
+      "JWT issuer" = auth_status$jwt$issuer,
+      "Client key" = auth_status$jwt$client_key
+    )
+    for (label in names(jwt_fields)) {
+      if (!is_empty(jwt_fields[[label]])) {
+        cli::cli_alert_success(paste0(label, ": Set"))
+      } else {
+        cli::cli_alert_danger(paste0(label, ": {.strong (unknown)}"))
+      }
     }
   } else if (auth_status$encrypted$available) {
     cli::cli_alert_success("Encrypted token: Available")

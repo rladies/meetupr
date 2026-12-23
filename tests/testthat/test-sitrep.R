@@ -107,6 +107,40 @@ describe("display_auth_status()", {
     expect_snapshot(display_auth_status(auth))
   })
 
+  it("does not print JWT issuer or client key values", {
+    auth <- list(
+      auth = list(any = TRUE, method = "jwt", client_name = "rladies"),
+      jwt = list(
+        available = TRUE,
+        issuer = "251470805",
+        client_key = "sr9210secretkey"
+      ),
+      encrypted = list(available = FALSE, path = NA, pwd = FALSE),
+      refresh = list(available = FALSE),
+      cache = list(available = FALSE)
+    )
+
+    output <- paste(capture_messages(display_auth_status(auth)), collapse = "")
+    expect_match(output, "JWT issuer: Set", fixed = TRUE)
+    expect_match(output, "Client key: Set", fixed = TRUE)
+    expect_no_match(output, "251470805", fixed = TRUE)
+    expect_no_match(output, "sr9210", fixed = TRUE)
+  })
+
+  it("reports unknown when JWT issuer or client key is missing", {
+    auth <- list(
+      auth = list(any = TRUE, method = "jwt", client_name = "rladies"),
+      jwt = list(available = TRUE, issuer = NA_character_, client_key = NULL),
+      encrypted = list(available = FALSE, path = NA, pwd = FALSE),
+      refresh = list(available = FALSE),
+      cache = list(available = FALSE)
+    )
+
+    output <- paste(capture_messages(display_auth_status(auth)), collapse = "")
+    expect_match(output, "JWT issuer: (unknown)", fixed = TRUE)
+    expect_match(output, "Client key: (unknown)", fixed = TRUE)
+  })
+
   it("shows Encrypted when JWT missing", {
     local_mocked_bindings(
       cli_h2 = function(x) message("H2: ", x),
