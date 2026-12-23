@@ -23,8 +23,8 @@
       INFO: Active method: {.strong {auth_status$auth$method}}
       INFO: Client name: {.strong {auth_status$auth$client_name}}
       SUCCESS: JWT token: Available and valid
-      SUCCESS: JWT issuer: {.strong {auth_status$jwt$issuer}}
-      SUCCESS: Client key: {.strong {substr(auth_status$jwt$client_key, 1, 6)}}...
+      SUCCESS: JWT issuer: Set
+      SUCCESS: Client key: Set
       H2: API Connectivity Test
       SUCCESS: API Connection: Working
       DANGER: API Connection: Failed - {e$message}
@@ -47,8 +47,8 @@
       i Active method: jwt
       i Client name: rladies
       SUCCESS: JWT token: Available and valid
-      SUCCESS: JWT issuer: {.strong {auth_status$jwt$issuer}}
-      SUCCESS: Client key: {.strong {substr(auth_status$jwt$client_key, 1, 6)}}...
+      SUCCESS: JWT issuer: Set
+      SUCCESS: Client key: Set
 
 # display_auth_status() / shows Encrypted when JWT missing
 
